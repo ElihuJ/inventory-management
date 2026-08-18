@@ -1,14 +1,18 @@
 <template>
   <div class="restocking">
     <div class="page-header">
-      <h2>{{ t('restocking.title') }}</h2>
-      <p>{{ t('restocking.description') }}</p>
+      <h2>{{ t("restocking.title") }}</h2>
+      <p>{{ t("restocking.description") }}</p>
     </div>
 
     <div class="card budget-card">
       <div class="budget-header">
-        <label for="budget-slider" class="budget-label">{{ t('restocking.budgetLabel') }}</label>
-        <span class="budget-value">{{ currencySymbol }}{{ budget.toLocaleString() }}</span>
+        <label for="budget-slider" class="budget-label">{{
+          t("restocking.budgetLabel")
+        }}</label>
+        <span class="budget-value"
+          >{{ currencySymbol }}{{ budget.toLocaleString() }}</span
+        >
       </div>
       <input
         id="budget-slider"
@@ -19,62 +23,74 @@
         step="500"
         class="budget-slider"
       />
-      <p class="budget-hint">{{ t('restocking.budgetHint') }}</p>
+      <p class="budget-hint">{{ t("restocking.budgetHint") }}</p>
     </div>
 
     <div v-if="successMessage" class="success-banner">
-      <div class="success-title">{{ t('restocking.successTitle') }}</div>
+      <div class="success-title">{{ t("restocking.successTitle") }}</div>
       <div class="success-body">{{ successMessage }}</div>
     </div>
 
-    <div v-if="loading" class="loading">{{ t('common.loading') }}</div>
+    <div v-if="loading" class="loading">{{ t("common.loading") }}</div>
     <div v-else-if="error" class="error">{{ error }}</div>
     <div v-else>
       <div class="stats-grid">
         <div class="stat-card info">
-          <div class="stat-label">{{ t('restocking.totalCost') }}</div>
-          <div class="stat-value">{{ currencySymbol }}{{ totalCost.toLocaleString() }}</div>
+          <div class="stat-label">{{ t("restocking.totalCost") }}</div>
+          <div class="stat-value">
+            {{ currencySymbol }}{{ totalCost.toLocaleString() }}
+          </div>
         </div>
         <div class="stat-card success">
-          <div class="stat-label">{{ t('restocking.remainingBudget') }}</div>
-          <div class="stat-value">{{ currencySymbol }}{{ remainingBudget.toLocaleString() }}</div>
+          <div class="stat-label">{{ t("restocking.remainingBudget") }}</div>
+          <div class="stat-value">
+            {{ currencySymbol }}{{ remainingBudget.toLocaleString() }}
+          </div>
         </div>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <h3 class="card-title">{{ t('restocking.recommendations') }} ({{ items.length }})</h3>
+          <h3 class="card-title">
+            {{ t("restocking.recommendations") }} ({{ items.length }})
+          </h3>
           <button
             class="place-order-btn"
             :disabled="!canPlaceOrder"
             @click="placeOrder"
           >
-            {{ placingOrder ? t('restocking.placingOrder') : t('restocking.placeOrder') }}
+            {{
+              placingOrder
+                ? t("restocking.placingOrder")
+                : t("restocking.placeOrder")
+            }}
           </button>
         </div>
 
         <div v-if="items.length === 0" class="empty-state">
-          {{ t('restocking.emptyState') }}
+          {{ t("restocking.emptyState") }}
         </div>
         <div v-else class="table-container">
           <table>
             <thead>
               <tr>
-                <th>{{ t('restocking.table.sku') }}</th>
-                <th>{{ t('restocking.table.itemName') }}</th>
-                <th>{{ t('restocking.table.category') }}</th>
-                <th>{{ t('restocking.table.warehouse') }}</th>
-                <th>{{ t('restocking.table.trend') }}</th>
-                <th>{{ t('restocking.table.currentDemand') }}</th>
-                <th>{{ t('restocking.table.forecastedDemand') }}</th>
-                <th>{{ t('restocking.table.quantity') }}</th>
-                <th>{{ t('restocking.table.unitCost') }}</th>
-                <th>{{ t('restocking.table.lineTotal') }}</th>
+                <th>{{ t("restocking.table.sku") }}</th>
+                <th>{{ t("restocking.table.itemName") }}</th>
+                <th>{{ t("restocking.table.category") }}</th>
+                <th>{{ t("restocking.table.warehouse") }}</th>
+                <th>{{ t("restocking.table.trend") }}</th>
+                <th>{{ t("restocking.table.currentDemand") }}</th>
+                <th>{{ t("restocking.table.forecastedDemand") }}</th>
+                <th>{{ t("restocking.table.quantity") }}</th>
+                <th>{{ t("restocking.table.unitCost") }}</th>
+                <th>{{ t("restocking.table.lineTotal") }}</th>
               </tr>
             </thead>
             <tbody>
               <tr v-for="item in items" :key="item.sku">
-                <td><strong>{{ item.sku }}</strong></td>
+                <td>
+                  <strong>{{ item.sku }}</strong>
+                </td>
                 <td>{{ translateProductName(item.name) }}</td>
                 <td>{{ item.category }}</td>
                 <td>{{ translateWarehouse(item.warehouse) }}</td>
@@ -84,10 +100,17 @@
                   </span>
                 </td>
                 <td>{{ item.current_demand }}</td>
-                <td><strong>{{ item.forecasted_demand }}</strong></td>
+                <td>
+                  <strong>{{ item.forecasted_demand }}</strong>
+                </td>
                 <td>{{ item.recommended_quantity }}</td>
                 <td>{{ currencySymbol }}{{ item.unit_cost.toFixed(2) }}</td>
-                <td><strong>{{ currencySymbol }}{{ item.line_total.toLocaleString() }}</strong></td>
+                <td>
+                  <strong
+                    >{{ currencySymbol
+                    }}{{ item.line_total.toLocaleString() }}</strong
+                  >
+                </td>
               </tr>
             </tbody>
           </table>
@@ -98,104 +121,107 @@
 </template>
 
 <script>
-import { ref, computed, onMounted, watch } from 'vue'
-import { api } from '../api'
-import { useI18n } from '../composables/useI18n'
+import { ref, computed, onMounted, watch } from "vue";
+import { api } from "../api";
+import { useI18n } from "../composables/useI18n";
 
 export default {
-  name: 'Restocking',
+  name: "Restocking",
   setup() {
-    const { t, currentCurrency, translateProductName, translateWarehouse } = useI18n()
+    const { t, currentCurrency, translateProductName, translateWarehouse } =
+      useI18n();
 
     const currencySymbol = computed(() => {
-      return currentCurrency.value === 'JPY' ? '¥' : '$'
-    })
+      return currentCurrency.value === "JPY" ? "¥" : "$";
+    });
 
-    const budgetMax = ref(50000)
-    const budget = ref(5000)
-    const items = ref([])
-    const totalCost = ref(0)
-    const remainingBudget = ref(0)
+    const budgetMax = ref(50000);
+    const budget = ref(5000);
+    const items = ref([]);
+    const totalCost = ref(0);
+    const remainingBudget = ref(0);
 
-    const loading = ref(true)
-    const error = ref(null)
-    const placingOrder = ref(false)
-    const successMessage = ref(null)
+    const loading = ref(true);
+    const error = ref(null);
+    const placingOrder = ref(false);
+    const successMessage = ref(null);
 
-    let debounceTimer = null
+    let debounceTimer = null;
 
     const canPlaceOrder = computed(() => {
-      return items.value.length > 0 && budget.value > 0 && !placingOrder.value
-    })
+      return items.value.length > 0 && budget.value > 0 && !placingOrder.value;
+    });
 
     const loadRecommendations = async () => {
       try {
-        loading.value = true
-        error.value = null
-        const data = await api.getRestockRecommendations(budget.value)
-        items.value = data.items || []
-        totalCost.value = data.total_cost || 0
-        remainingBudget.value = data.remaining_budget || 0
+        loading.value = true;
+        error.value = null;
+        const data = await api.getRestockRecommendations(budget.value);
+        items.value = data.items || [];
+        totalCost.value = data.total_cost || 0;
+        remainingBudget.value = data.remaining_budget || 0;
       } catch (err) {
-        error.value = 'Failed to load restock recommendations: ' + err.message
+        error.value = "Failed to load restock recommendations: " + err.message;
       } finally {
-        loading.value = false
+        loading.value = false;
       }
-    }
+    };
 
     const loadBudgetScale = async () => {
       try {
-        const summary = await api.getDashboardSummary()
-        const rawMax = (summary.total_inventory_value || 0) * 0.15
+        const summary = await api.getDashboardSummary();
+        const rawMax = (summary.total_inventory_value || 0) * 0.15;
         // Round to a clean number (nearest 1000, minimum 1000)
-        const cleanMax = Math.max(1000, Math.round(rawMax / 1000) * 1000)
-        budgetMax.value = cleanMax
+        const cleanMax = Math.max(1000, Math.round(rawMax / 1000) * 1000);
+        budgetMax.value = cleanMax;
         if (budget.value > cleanMax) {
-          budget.value = cleanMax
+          budget.value = cleanMax;
         }
       } catch (err) {
-        console.error('Failed to load budget scale:', err)
+        console.error("Failed to load budget scale:", err);
       }
-    }
+    };
 
     watch(budget, () => {
-      successMessage.value = null
-      if (debounceTimer) clearTimeout(debounceTimer)
+      successMessage.value = null;
+      if (debounceTimer) clearTimeout(debounceTimer);
       debounceTimer = setTimeout(() => {
-        loadRecommendations()
-      }, 300)
-    })
+        loadRecommendations();
+      }, 300);
+    });
 
     const placeOrder = async () => {
-      if (!canPlaceOrder.value) return
+      if (!canPlaceOrder.value) return;
 
-      placingOrder.value = true
-      error.value = null
+      placingOrder.value = true;
+      error.value = null;
       try {
         const payload = {
           budget: budget.value,
-          items: items.value.map(item => ({
+          items: items.value.map((item) => ({
             sku: item.sku,
             name: item.name,
             category: item.category,
             quantity: item.recommended_quantity,
-            unit_cost: item.unit_cost
-          }))
-        }
-        const order = await api.createRestockOrder(payload)
-        successMessage.value = t('restocking.successMessage', { orderNumber: order.order_number })
-        await loadRecommendations()
+            unit_cost: item.unit_cost,
+          })),
+        };
+        const order = await api.createRestockOrder(payload);
+        successMessage.value = t("restocking.successMessage", {
+          orderNumber: order.order_number,
+        });
+        await loadRecommendations();
       } catch (err) {
-        error.value = 'Failed to place order: ' + err.message
+        error.value = "Failed to place order: " + err.message;
       } finally {
-        placingOrder.value = false
+        placingOrder.value = false;
       }
-    }
+    };
 
     onMounted(async () => {
-      await loadBudgetScale()
-      await loadRecommendations()
-    })
+      await loadBudgetScale();
+      await loadRecommendations();
+    });
 
     return {
       t,
@@ -212,10 +238,10 @@ export default {
       canPlaceOrder,
       placeOrder,
       translateProductName,
-      translateWarehouse
-    }
-  }
-}
+      translateWarehouse,
+    };
+  },
+};
 </script>
 
 <style scoped>

@@ -6,6 +6,7 @@ export default {
     orders: 'Orders',
     finance: 'Finance',
     demandForecast: 'Demand Forecast',
+    restocking: 'Restocking',
     companyName: 'Catalyst Components',
     subtitle: 'Inventory Management System'
   },
@@ -126,6 +127,21 @@ export default {
       status: 'Status',
       expectedDelivery: 'Expected Delivery',
       actualDelivery: 'Actual Delivery'
+    },
+    submittedOrders: {
+      title: 'Submitted Orders',
+      description: 'Restocking orders placed from the Restocking page',
+      empty: 'No restocking orders submitted yet',
+      table: {
+        orderNumber: 'Order Number',
+        submittedDate: 'Submitted On',
+        items: 'Items',
+        budget: 'Budget',
+        totalCost: 'Total Cost',
+        leadTime: 'Lead Time (Days)',
+        expectedDelivery: 'Expected Delivery',
+        status: 'Status'
+      }
     }
   },
 
@@ -185,6 +201,34 @@ export default {
       change: 'Change',
       trend: 'Trend',
       period: 'Period'
+    }
+  },
+
+  // Restocking
+  restocking: {
+    title: 'Restocking',
+    description: 'Set a budget and review demand-driven restock recommendations',
+    budgetLabel: 'Restocking Budget',
+    budgetHint: 'Adjust the slider to change how much you want to spend',
+    recommendations: 'Recommended Items',
+    totalCost: 'Total Cost',
+    remainingBudget: 'Remaining Budget',
+    placeOrder: 'Place Order',
+    placingOrder: 'Placing Order...',
+    emptyState: 'No items recommended at this budget. Increase the budget to see recommendations.',
+    successTitle: 'Order Placed Successfully',
+    successMessage: 'Order {orderNumber} has been submitted. View it in the Orders tab under Submitted Orders.',
+    table: {
+      itemName: 'Item Name',
+      sku: 'SKU',
+      category: 'Category',
+      warehouse: 'Warehouse',
+      trend: 'Trend',
+      currentDemand: 'Current Demand',
+      forecastedDemand: 'Forecasted Demand',
+      quantity: 'Recommended Qty',
+      unitCost: 'Unit Cost',
+      lineTotal: 'Line Total'
     }
   },
 

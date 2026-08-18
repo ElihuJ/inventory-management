@@ -6,6 +6,7 @@ export default {
     orders: '注文',
     finance: '財務',
     demandForecast: '需要予測',
+    restocking: '再入荷',
     companyName: '触媒コンポーネンツ',
     subtitle: '在庫管理システム'
   },
@@ -126,6 +127,21 @@ export default {
       status: 'ステータス',
       expectedDelivery: '予定配達日',
       actualDelivery: '実際の配達日'
+    },
+    submittedOrders: {
+      title: '提出済み再入荷注文',
+      description: '再入荷ページから発注した注文',
+      empty: 'まだ提出された再入荷注文はありません',
+      table: {
+        orderNumber: '注文番号',
+        submittedDate: '提出日',
+        items: '品目',
+        budget: '予算',
+        totalCost: '合計コスト',
+        leadTime: 'リードタイム（日）',
+        expectedDelivery: '予定配達日',
+        status: 'ステータス'
+      }
     }
   },
 
@@ -185,6 +201,34 @@ export default {
       change: '変化',
       trend: 'トレンド',
       period: '期間'
+    }
+  },
+
+  // Restocking
+  restocking: {
+    title: '再入荷',
+    description: '予算を設定し、需要予測に基づく再入荷の推奨品目を確認します',
+    budgetLabel: '再入荷予算',
+    budgetHint: 'スライダーで支出額を調整してください',
+    recommendations: '推奨品目',
+    totalCost: '合計コスト',
+    remainingBudget: '残予算',
+    placeOrder: '注文する',
+    placingOrder: '注文中...',
+    emptyState: 'この予算では推奨品目がありません。予算を増やしてください。',
+    successTitle: '注文が完了しました',
+    successMessage: '注文{orderNumber}が提出されました。注文タブの提出済み再入荷注文から確認できます。',
+    table: {
+      itemName: '品目名',
+      sku: 'SKU',
+      category: 'カテゴリ',
+      warehouse: '倉庫',
+      trend: 'トレンド',
+      currentDemand: '現在の需要',
+      forecastedDemand: '予測需要',
+      quantity: '推奨数量',
+      unitCost: '単価',
+      lineTotal: '小計'
     }
   },
 
